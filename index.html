@@ -1,146 +1,346 @@
 <!DOCTYPE html>
-<html lang="bn">
+<html lang="bn" data-theme="dark">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>My All Platform Links</title>
-  <!-- সুন্দর আইকনের জন্য Font Awesome -->
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rudro Protap Ghosh | Official Links</title>
+
+  <!-- Favicon / Web Logo -->
+  <link id="dynamic-favicon" rel="icon" href="https://kommodo.ai/i/GgivApvvNIsYc1e9mLnB" />
+
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
   <style>
+    :root {
+      --transition-speed: 0.45s;
+      --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    [data-theme="dark"] {
+      --bg-base: #09090d;
+      --bg-glow-1: rgba(185, 28, 28, 0.26);
+      --bg-glow-2: rgba(37, 99, 235, 0.16);
+      --text-primary: #f8fafc;
+      --text-secondary: #cbd5e1;
+      --text-muted: #94a3b8;
+      --card-bg: rgba(20, 22, 30, 0.78);
+      --card-bg-hover: rgba(32, 36, 48, 0.94);
+      --card-border: rgba(255, 255, 255, 0.1);
+      --card-border-hover: rgba(248, 113, 113, 0.55);
+      --featured-bg: linear-gradient(135deg, rgba(153, 27, 27, 0.92), rgba(69, 10, 10, 0.95));
+      --featured-border: rgba(248, 113, 113, 0.45);
+      --input-bg: rgba(15, 17, 24, 0.82);
+      --toggle-bg: rgba(255, 255, 255, 0.1);
+      --shadow-card: 0 10px 28px rgba(0, 0, 0, 0.42);
+      --badge-bg: #ef4444;
+      --ring-color: rgba(239, 68, 68, 0.55);
+    }
+
+    [data-theme="light"] {
+      --bg-base: #fff7f7;
+      --bg-glow-1: rgba(225, 29, 72, 0.16);
+      --bg-glow-2: rgba(251, 113, 133, 0.18);
+      --text-primary: #18181b;
+      --text-secondary: #3f3f46;
+      --text-muted: #71717a;
+      --card-bg: rgba(255, 255, 255, 0.88);
+      --card-bg-hover: rgba(255, 255, 255, 1);
+      --card-border: rgba(24, 24, 27, 0.08);
+      --card-border-hover: rgba(220, 38, 38, 0.4);
+      --featured-bg: linear-gradient(135deg, #dc2626, #991b1b);
+      --featured-border: rgba(220, 38, 38, 0.3);
+      --input-bg: rgba(255, 255, 255, 0.92);
+      --toggle-bg: rgba(24, 24, 27, 0.07);
+      --shadow-card: 0 10px 25px rgba(15, 23, 42, 0.08);
+      --badge-bg: #dc2626;
+      --ring-color: rgba(220, 38, 38, 0.4);
+    }
+
     * {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
+      -webkit-tap-highlight-color: transparent;
     }
 
     body {
-      font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      font-family: 'Plus Jakarta Sans', 'Hind Siliguri', sans-serif;
+      background-color: var(--bg-base);
+      color: var(--text-primary);
       min-height: 100vh;
-      color: #ffffff;
-      background-color: #020617;
-      position: relative;
       overflow-x: hidden;
-      padding: 28px 16px 48px;
+      padding: 28px 16px 110px;
+      position: relative;
+      transition: background-color var(--transition-speed) var(--ease-smooth),
+                  color var(--transition-speed) var(--ease-smooth);
     }
 
-    /* ব্যাকগ্রাউন্ডে আপনার ভিডিও অ্যানিমেশন */
-    .bg-video {
-      position: fixed;
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      z-index: -2;
-    }
-
-    /* হালকা গাঢ় নীল ওভারলে যেন লেখা ও বাটন স্পষ্ট বোঝা যায় */
-    .bg-overlay {
+    /* Animated Ambient Background */
+    .ambient-bg {
       position: fixed;
       inset: 0;
-      background: radial-gradient(circle at top, rgba(10, 25, 65, 0.45), rgba(2, 6, 23, 0.78));
-      z-index: -1;
-    }
-
-    .profile-container {
-      max-width: 440px;
-      margin: 0 auto;
-      text-align: center;
-    }
-
-    /* প্রোফাইল ছবি */
-    .avatar-wrap {
-      width: 64px;
-      height: 64px;
-      margin: 0 auto 14px;
-      border-radius: 50%;
-      border: 2px solid rgba(255, 255, 255, 0.75);
+      z-index: -2;
       overflow: hidden;
-      background: #0f172a;
-      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.5);
+      pointer-events: none;
     }
 
-    .avatar-wrap img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
+    .orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(75px);
+      animation: floatOrb 10s ease-in-out infinite alternate;
+      transition: background var(--transition-speed) var(--ease-smooth);
     }
 
-    /* শিরোনাম ও সাবটাইটেল */
-    .profile-title {
-      font-size: 26px;
-      font-weight: 700;
-      letter-spacing: 0.3px;
-      margin-bottom: 6px;
-      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.6);
+    .orb-1 {
+      width: 340px;
+      height: 340px;
+      top: -80px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--bg-glow-1);
     }
 
-    .profile-subtitle {
-      font-size: 13px;
-      color: rgba(255, 255, 255, 0.88);
-      margin-bottom: 18px;
+    .orb-2 {
+      width: 280px;
+      height: 280px;
+      bottom: 8%;
+      right: -60px;
+      background: var(--bg-glow-2);
+      animation-delay: -4s;
     }
 
-    /* উপরের ছোট সোশ্যাল আইকন সারি */
-    .top-icons {
-      display: flex;
-      justify-content: center;
-      flex-wrap: wrap;
-      gap: 14px;
-      margin-bottom: 22px;
+    @keyframes floatOrb {
+      0% { transform: translate(-50%, 0) scale(1); }
+      100% { transform: translate(-45%, 28px) scale(1.12); }
     }
 
-    .top-icons a {
-      color: #ffffff;
-      font-size: 17px;
-      text-decoration: none;
-      transition: transform 0.2s ease, opacity 0.2s ease;
-      opacity: 0.92;
+    /* Smooth Theme Ripple Overlay */
+    .theme-ripple {
+      position: fixed;
+      inset: 0;
+      z-index: 999;
+      pointer-events: none;
+      opacity: 0;
+      background: radial-gradient(circle at top right, rgba(239, 68, 68, 0.25), transparent 70%);
+      transition: opacity 0.4s ease;
     }
 
-    .top-icons a:hover {
-      transform: translateY(-2px) scale(1.08);
+    .theme-ripple.active {
       opacity: 1;
     }
 
-    /* ফিল্টার/সার্চ বার (ছবির উপরের ডার্ক পিল বারের মতো) */
-    .filter-bar {
+    /* Top Theme Toggle Button */
+    .theme-toggle-wrap {
+      position: fixed;
+      top: 18px;
+      right: 18px;
+      z-index: 50;
+    }
+
+    .theme-btn {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 1px solid var(--card-border);
+      background: var(--toggle-bg);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      color: var(--text-primary);
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      box-shadow: var(--shadow-card);
+      transition: transform 0.35s var(--ease-smooth), background 0.3s ease, border-color 0.3s ease;
+    }
+
+    .theme-btn:hover {
+      transform: scale(1.08) rotate(12deg);
+    }
+
+    .theme-btn:active {
+      transform: scale(0.92);
+    }
+
+    .theme-btn i {
+      font-size: 1.05rem;
+      transition: transform 0.45s var(--ease-smooth);
+    }
+
+    .theme-btn.spin i {
+      transform: rotate(360deg) scale(1.15);
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 460px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Profile Header */
+    .profile-header {
+      text-align: center;
+      margin-bottom: 22px;
+      animation: fadeUp 0.65s var(--ease-smooth) both;
+    }
+
+    .avatar-ring {
+      position: relative;
+      width: 104px;
+      height: 104px;
+      margin: 0 auto 16px;
+      border-radius: 50%;
+      padding: 4px;
+      background: linear-gradient(135deg, #ef4444, #f97316, #e11d48);
+      box-shadow: 0 0 0 5px var(--ring-color), var(--shadow-card);
+      animation: pulseRing 3s ease-in-out infinite;
+    }
+
+    @keyframes pulseRing {
+      0%, 100% { box-shadow: 0 0 0 4px var(--ring-color), var(--shadow-card); }
+      50% { box-shadow: 0 0 0 9px transparent, var(--shadow-card); }
+    }
+
+    .avatar-img {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      object-fit: cover;
+      display: block;
+      background: #18181b;
+    }
+
+    .avatar-fallback {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
       display: flex;
       align-items: center;
-      background: rgba(25, 36, 62, 0.78);
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      border-radius: 999px;
-      padding: 4px;
-      margin-bottom: 16px;
-      backdrop-filter: blur(8px);
+      justify-content: center;
+      font-size: 2.2rem;
+      font-weight: 800;
+      color: #ffffff;
+      background: linear-gradient(135deg, #b91c1c, #450a0a);
     }
 
-    .filter-bar input {
-      flex: 1;
-      background: transparent;
-      border: none;
+    .profile-name {
+      font-size: 1.55rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      line-height: 1.25;
+    }
+
+    .verified-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      background: var(--badge-bg);
+      color: #ffffff;
+      font-size: 0.68rem;
+      flex-shrink: 0;
+    }
+
+    .profile-handle {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-top: 3px;
+      margin-bottom: 10px;
+      font-weight: 500;
+    }
+
+    .profile-bio {
+      font-size: 0.94rem;
+      line-height: 1.65;
+      color: var(--text-secondary);
+      max-width: 410px;
+      margin: 0 auto 16px;
+    }
+
+    /* Quick Social Row */
+    .social-row {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .social-chip {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      color: var(--text-primary);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      font-size: 1rem;
+      transition: transform 0.25s var(--ease-smooth), border-color 0.25s ease, background 0.25s ease;
+    }
+
+    .social-chip:hover {
+      transform: translateY(-3px);
+      border-color: var(--card-border-hover);
+      background: var(--card-bg-hover);
+    }
+
+    /* Search / Filter Box */
+    .search-box {
+      position: relative;
+      margin-bottom: 18px;
+      animation: fadeUp 0.75s var(--ease-smooth) both;
+    }
+
+    .search-box i {
+      position: absolute;
+      left: 15px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      pointer-events: none;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 12px 16px 12px 42px;
+      border-radius: 14px;
+      border: 1px solid var(--card-border);
+      background: var(--input-bg);
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 0.92rem;
       outline: none;
-      color: #ffffff;
-      font-size: 14px;
-      padding: 8px 14px;
+      backdrop-filter: blur(10px);
+      transition: border-color 0.25s ease, box-shadow 0.25s ease;
     }
 
-    .filter-bar input::placeholder {
-      color: rgba(255, 255, 255, 0.65);
+    .search-input::placeholder {
+      color: var(--text-muted);
     }
 
-    .filter-btn {
-      background: rgba(255, 255, 255, 0.12);
-      color: #ffffff;
-      border: none;
-      border-radius: 999px;
-      padding: 8px 14px;
-      font-size: 12px;
-      font-weight: 600;
-      cursor: pointer;
+    .search-input:focus {
+      border-color: #ef4444;
+      box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.16);
     }
 
-    /* লিংক কার্ড তালিকা */
+    /* Link Cards */
     .links-list {
       display: flex;
       flex-direction: column;
@@ -151,214 +351,427 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 14px;
+      padding: 14px 16px;
+      border-radius: 16px;
       text-decoration: none;
-      border-radius: 999px;
-      padding: 8px 14px 8px 10px;
-      min-height: 56px;
-      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
-      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      color: var(--text-primary);
+      box-shadow: var(--shadow-card);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      transition: transform 0.28s var(--ease-smooth),
+                  background 0.28s ease,
+                  border-color 0.28s ease;
+      animation: fadeUp 0.7s var(--ease-smooth) both;
     }
 
     .link-card:hover {
-      transform: translateY(-2px);
-      box-shadow: 0 10px 22px rgba(0, 0, 0, 0.45);
+      transform: translateY(-3px) scale(1.01);
+      background: var(--card-bg-hover);
+      border-color: var(--card-border-hover);
     }
 
-    /* সাদা পিল বাটন */
-    .link-card.light {
-      background: #f8fafc;
-      color: #1e293b;
+    .link-card:active {
+      transform: scale(0.985);
     }
 
-    /* গাঢ়/স্বচ্ছ পিল বাটন (ছবির নিচের দিকের বাটনগুলোর মতো) */
-    .link-card.dark {
-      background: rgba(24, 34, 58, 0.82);
-      color: #64748b;
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      backdrop-filter: blur(6px);
+    .link-card.featured {
+      background: var(--featured-bg);
+      border-color: var(--featured-border);
+      color: #ffffff;
     }
 
-    .icon-circle {
-      width: 38px;
-      height: 38px;
-      border-radius: 50%;
+    .link-card.featured .link-sub {
+      color: rgba(255, 255, 255, 0.85);
+    }
+
+    .link-card.featured .link-icon {
+      background: rgba(255, 255, 255, 0.18);
+      color: #ffffff;
+    }
+
+    .link-left {
       display: flex;
       align-items: center;
-      justify-content: center;
-      font-size: 18px;
-      flex-shrink: 0;
+      gap: 13px;
+      min-width: 0;
     }
 
+    .link-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      font-size: 1.15rem;
+      flex-shrink: 0;
+      background: rgba(148, 163, 184, 0.14);
+    }
+
+    .icon-tiktok { color: #ff2d55; }
+    .icon-youtube { color: #ef4444; }
+    .icon-facebook { color: #3b82f6; }
+    .icon-quora { color: #dc2626; }
+    .icon-whatsapp { color: #22c55e; }
+    .icon-telegram { color: #38bdf8; }
+    .icon-email { color: #f59e0b; }
+    .icon-phone { color: #10b981; }
+
     .link-text {
-      flex: 1;
-      text-align: center;
-      padding: 0 10px;
+      min-width: 0;
     }
 
     .link-title {
-      display: block;
-      font-size: 14px;
-      font-weight: 600;
-      line-height: 1.25;
+      font-size: 0.98rem;
+      font-weight: 700;
+      line-height: 1.3;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
     .link-sub {
-      display: block;
-      font-size: 11px;
-      opacity: 0.78;
+      font-size: 0.79rem;
+      color: var(--text-muted);
       margin-top: 2px;
-      line-height: 1.25;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
-    .more-dots {
-      font-size: 14px;
-      opacity: 0.45;
-      padding-right: 4px;
+    .link-arrow {
+      color: var(--text-muted);
+      font-size: 0.88rem;
+      flex-shrink: 0;
+      transition: transform 0.25s ease;
     }
 
-    /* ফুটার */
-    .footer-brand {
-      margin-top: 28px;
-      font-size: 14px;
-      font-weight: 600;
-      color: rgba(255, 255, 255, 0.9);
-      letter-spacing: 0.4px;
+    .link-card.featured .link-arrow {
+      color: #ffffff;
+    }
+
+    .link-card:hover .link-arrow {
+      transform: translateX(4px);
+    }
+
+    .empty-msg {
+      display: none;
+      text-align: center;
+      padding: 24px 12px;
+      color: var(--text-muted);
+      font-size: 0.92rem;
+    }
+
+    /* Footer */
+    .footer {
+      text-align: center;
+      margin-top: 30px;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      line-height: 1.6;
+    }
+
+    /* Floating Action Buttons (Bottom Right) */
+    .fab-stack {
+      position: fixed;
+      right: 18px;
+      bottom: 20px;
+      z-index: 60;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .fab-btn {
+      width: 50px;
+      height: 50px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 1.2rem;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
+      transition: transform 0.28s var(--ease-smooth), box-shadow 0.28s ease;
+    }
+
+    .fab-btn:hover {
+      transform: scale(1.08);
+    }
+
+    .fab-btn:active {
+      transform: scale(0.94);
+    }
+
+    .fab-call {
+      background: linear-gradient(135deg, #ef4444, #b91c1c);
+    }
+
+    .fab-whatsapp {
+      background: linear-gradient(135deg, #22c55e, #15803d);
+    }
+
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(16px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
     }
   </style>
 </head>
 <body>
+  <div class="theme-ripple" id="themeRipple"></div>
 
-  <!-- ব্যাকগ্রাউন্ড ভিডিও -->
-  <video class="bg-video" autoplay loop muted playsinline>
-    <source src="https://videotourl.com/videos/1796376447087-57c1bb83-594d-4104-be65-b738779c9973.mp4" type="video/mp4">
-  </video>
-  <div class="bg-overlay"></div>
+  <div class="ambient-bg">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+  </div>
 
-  <main class="profile-container">
-    <!-- প্রোফাইল আইকন/ছবি (নিজের ছবির লিংক বা ফাইল দিলে src বদলে নেবেন) -->
-    <div class="avatar-wrap">
-      <img src="https://cdn-icons-png.flaticon.com/512/149/149071.png" alt="Profile Avatar">
+  <!-- Top Right Theme Switch -->
+  <div class="theme-toggle-wrap">
+    <button class="theme-btn" id="themeToggle" type="button" aria-label="থিম পরিবর্তন করুন" title="Dark / Light Mode">
+      <i class="fa-solid fa-sun" id="themeIcon"></i>
+    </button>
+  </div>
+
+  <main class="container">
+    <!-- Profile Section -->
+    <header class="profile-header">
+      <div class="avatar-ring" id="avatarContainer">
+        <img
+          id="profileAvatar"
+          class="avatar-img"
+          src="https://kommodo.ai/i/GgivApvvNIsYc1e9mLnB"
+          alt="Rudro Protap Ghosh"
+          onerror="handleAvatarError()"
+        />
+      </div>
+
+      <h1 class="profile-name">
+        Rudro Protap Ghosh
+        <span class="verified-badge" title="Verified Profile"><i class="fa-solid fa-check"></i></span>
+      </h1>
+      <div class="profile-handle">@rudroghoshlinks</div>
+
+      <p class="profile-bio">
+        চিন্তা, দর্শন, শব্দ আর ডিজিটাল সৃষ্টির পথে এক নির্ভার যাত্রা।<br />
+        আমার সব প্ল্যাটফর্ম ও সরাসরি যোগাযোগের ঠিকানা একখানে।
+      </p>
+
+      <!-- Quick Social Icons -->
+      <div class="social-row">
+        <a class="social-chip" href="https://vm.tiktok.com/ZS95BdK9SHkA8-BYQEo/" target="_blank" rel="noopener noreferrer" aria-label="TikTok">
+          <i class="fa-brands fa-tiktok"></i>
+        </a>
+        <a class="social-chip" href="https://youtube.com/@kairlmarks?si=mypDX6N8ZDTe4ynQ" target="_blank" rel="noopener noreferrer" aria-label="YouTube">
+          <i class="fa-brands fa-youtube"></i>
+        </a>
+        <a class="social-chip" href="https://www.facebook.com/share/1CsZwrtyCZ/" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
+          <i class="fa-brands fa-facebook-f"></i>
+        </a>
+        <a class="social-chip" href="https://bn.quora.com/profile/Rudro-Ghosh-11?ch=10&oid=3252843993&share=66120499&srid=5Zef0q&target_type=user" target="_blank" rel="noopener noreferrer" aria-label="Quora">
+          <i class="fa-brands fa-quora"></i>
+        </a>
+        <a class="social-chip" href="http://t.me/rudroghosh?utm_source=beacons&utm_medium=lib_share&utm_campaign=myselfme" target="_blank" rel="noopener noreferrer" aria-label="Telegram">
+          <i class="fa-brands fa-telegram"></i>
+        </a>
+        <a class="social-chip" href="https://wa.me/8801628476656?text=%E0%A6%86%E0%A6%AA%E0%A6%A8%E0%A6%BF%20%E0%A6%95%E0%A6%BF%20%E0%A6%8F%E0%A6%96%E0%A6%A8%20%E0%A6%87%E0%A6%A8%E0%A7%8D%E0%A6%9F%E0%A6%BE%E0%A6%B0%E0%A6%A8%E0%A7%87%E0%A6%9F%E0%A7%87%20%E0%A6%86%E0%A6%9B%E0%A6%A8%3F&utm_source=beacons&utm_medium=lib_share&utm_campaign=myselfme" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp">
+          <i class="fa-brands fa-whatsapp"></i>
+        </a>
+      </div>
+    </header>
+
+    <!-- Search / Filter -->
+    <div class="search-box">
+      <i class="fa-solid fa-magnifying-glass"></i>
+      <input
+        type="text"
+        id="linkSearch"
+        class="search-input"
+        placeholder="লিংক বা প্ল্যাটফর্ম খুঁজুন..."
+        autocomplete="off"
+      />
     </div>
 
-    <h1 class="profile-title">My All Platform Links</h1>
-    <p class="profile-subtitle">এখানে আমার সকল ব্যক্তিগত প্রোফাইল আছে।</p>
-
-    <!-- উপরের শর্টকাট আইকন -->
-    <div class="top-icons">
-      <a href="#tiktok" aria-label="TikTok"><i class="fa-brands fa-tiktok"></i></a>
-      <a href="#youtube" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
-      <a href="#email" aria-label="Email"><i class="fa-solid fa-envelope"></i></a>
-      <a href="#facebook" aria-label="Facebook"><i class="fa-brands fa-facebook"></i></a>
-      <a href="#quora" aria-label="Quora"><i class="fa-brands fa-quora"></i></a>
-      <a href="#telegram" aria-label="Telegram"><i class="fa-brands fa-telegram"></i></a>
-      <a href="#whatsapp" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
-      <a href="#phone" aria-label="Phone"><i class="fa-solid fa-phone"></i></a>
-    </div>
-
-    <!-- সার্চ/ফিল্টার বার -->
-    <div class="filter-bar">
-      <input type="text" id="linkSearch" placeholder="লিংক খুঁজুন...">
-      <button type="button" class="filter-btn" id="resetBtn">All</button>
-    </div>
-
-    <!-- লিংক কার্ডগুলো -->
-    <div class="links-list" id="linksList">
-      <a href="https://tiktok.com" target="_blank" class="link-card light" id="tiktok">
-        <span class="icon-circle" style="background:#111827; color:#fff;"><i class="fa-brands fa-tiktok"></i></span>
-        <span class="link-text">
-          <span class="link-title">Tiktok Me</span>
-        </span>
-        <span class="more-dots"><i class="fa-solid fa-ellipsis-vertical"></i></span>
+    <!-- Main Links List -->
+    <section class="links-list" id="linksList">
+      <a class="link-card featured" href="https://youtube.com/@kairlmarks?si=mypDX6N8ZDTe4ynQ" target="_blank" rel="noopener noreferrer" data-title="youtube channel video">
+        <div class="link-left">
+          <div class="link-icon"><i class="fa-brands fa-youtube"></i></div>
+          <div class="link-text">
+            <div class="link-title">YouTube Channel (@kairlmarks)</div>
+            <div class="link-sub">নতুন সব ভিডিও ও আপডেট দেখুন</div>
+          </div>
+        </div>
+        <i class="fa-solid fa-arrow-right link-arrow"></i>
       </a>
 
-      <a href="https://youtube.com" target="_blank" class="link-card light" id="youtube">
-        <span class="icon-circle" style="background:#dc2626; color:#fff;"><i class="fa-brands fa-youtube"></i></span>
-        <span class="link-text">
-          <span class="link-title">Youtube Me</span>
-        </span>
-        <span class="more-dots"><i class="fa-solid fa-ellipsis-vertical"></i></span>
+      <a class="link-card" href="https://vm.tiktok.com/ZS95BdK9SHkA8-BYQEo/" target="_blank" rel="noopener noreferrer" data-title="tiktok short video">
+        <div class="link-left">
+          <div class="link-icon icon-tiktok"><i class="fa-brands fa-tiktok"></i></div>
+          <div class="link-text">
+            <div class="link-title">TikTok Profile</div>
+            <div class="link-sub">শর্ট ক্লিপ ও ক্রিয়েটিভ কন্টেন্ট</div>
+          </div>
+        </div>
+        <i class="fa-solid fa-arrow-right link-arrow"></i>
       </a>
 
-      <a href="https://whatsapp.com" target="_blank" class="link-card light" id="whatsapp">
-        <span class="icon-circle" style="background:#22c55e; color:#fff;"><i class="fa-brands fa-whatsapp"></i></span>
-        <span class="link-text">
-          <span class="link-title">Myself Me</span>
-          <span class="link-sub">Business Account</span>
-        </span>
-        <span class="more-dots"><i class="fa-solid fa-ellipsis-vertical"></i></span>
+      <a class="link-card" href="https://www.facebook.com/share/1CsZwrtyCZ/" target="_blank" rel="noopener noreferrer" data-title="facebook page profile">
+        <div class="link-left">
+          <div class="link-icon icon-facebook"><i class="fa-brands fa-facebook-f"></i></div>
+          <div class="link-text">
+            <div class="link-title">Facebook</div>
+            <div class="link-sub">নিয়মিত পোস্ট ও যুক্ত থাকতে ভিজিট করুন</div>
+          </div>
+        </div>
+        <i class="fa-solid fa-arrow-right link-arrow"></i>
       </a>
 
-      <a href="https://facebook.com" target="_blank" class="link-card light" id="facebook">
-        <span class="icon-circle" style="background:#2563eb; color:#fff;"><i class="fa-brands fa-facebook-f"></i></span>
-        <span class="link-text">
-          <span class="link-title">Facebook Page Me</span>
-          <span class="link-sub">Karl Marks. I am reading philosophy.</span>
-        </span>
-        <span class="more-dots"><i class="fa-solid fa-ellipsis-vertical"></i></span>
+      <a class="link-card" href="https://bn.quora.com/profile/Rudro-Ghosh-11?ch=10&oid=3252843993&share=66120499&srid=5Zef0q&target_type=user" target="_blank" rel="noopener noreferrer" data-title="quora bangla answers philosophy">
+        <div class="link-left">
+          <div class="link-icon icon-quora"><i class="fa-brands fa-quora"></i></div>
+          <div class="link-text">
+            <div class="link-title">Quora Profile</div>
+            <div class="link-sub">বিভিন্ন বিষয়ে লেখা ও উত্তর পড়ুন</div>
+          </div>
+        </div>
+        <i class="fa-solid fa-arrow-right link-arrow"></i>
       </a>
 
-      <a href="https://quora.com" target="_blank" class="link-card light" id="quora">
-        <span class="icon-circle" style="background:#b91c1c; color:#fff;"><i class="fa-brands fa-quora"></i></span>
-        <span class="link-text">
-          <span class="link-title">My Quora Profile</span>
-          <span class="link-sub">এখনো একজন শিক্ষার্থী।</span>
-        </span>
-        <span class="more-dots"><i class="fa-solid fa-ellipsis-vertical"></i></span>
+      <a class="link-card" href="http://t.me/rudroghosh?utm_source=beacons&utm_medium=lib_share&utm_campaign=myselfme" target="_blank" rel="noopener noreferrer" data-title="telegram channel message">
+        <div class="link-left">
+          <div class="link-icon icon-telegram"><i class="fa-brands fa-telegram"></i></div>
+          <div class="link-text">
+            <div class="link-title">Telegram (@rudroghosh)</div>
+            <div class="link-sub">সরাসরি বার্তা ও আপডেটের জন্য</div>
+          </div>
+        </div>
+        <i class="fa-solid fa-arrow-right link-arrow"></i>
       </a>
 
-      <a href="https://t.me/rudroghosh" target="_blank" class="link-card light" id="telegram">
-        <span class="icon-circle" style="background:#0284c7; color:#fff;"><i class="fa-brands fa-telegram"></i></span>
-        <span class="link-text">
-          <span class="link-title">My Telegram Channel</span>
-          <span class="link-sub">You can contact @rudroghosh right away.</span>
-        </span>
-        <span class="more-dots"><i class="fa-solid fa-ellipsis-vertical"></i></span>
+      <a class="link-card" href="https://wa.me/8801628476656?text=%E0%A6%86%E0%A6%AA%E0%A6%A8%E0%A6%BF%20%E0%A6%95%E0%A6%BF%20%E0%A6%8F%E0%A6%96%E0%A6%A8%20%E0%A6%87%E0%A6%A8%E0%A7%8D%E0%A6%9F%E0%A6%BE%E0%A6%B0%E0%A6%A8%E0%A7%87%E0%A6%9F%E0%A7%87%20%E0%A6%86%E0%A6%9B%E0%A6%A8%3F&utm_source=beacons&utm_medium=lib_share&utm_campaign=myselfme" target="_blank" rel="noopener noreferrer" data-title="whatsapp chat message">
+        <div class="link-left">
+          <div class="link-icon icon-whatsapp"><i class="fa-brands fa-whatsapp"></i></div>
+          <div class="link-text">
+            <div class="link-title">WhatsApp</div>
+            <div class="link-sub">সরাসরি মেসেজ পাঠান</div>
+          </div>
+        </div>
+        <i class="fa-solid fa-arrow-right link-arrow"></i>
       </a>
 
-      <a href="https://whatsapp.com" target="_blank" class="link-card dark">
-        <span class="icon-circle" style="background:#22c55e; color:#fff;"><i class="fa-brands fa-whatsapp"></i></span>
-        <span class="link-text">
-          <span class="link-title">Whatsapp</span>
-        </span>
-        <span class="more-dots"><i class="fa-solid fa-ellipsis-vertical"></i></span>
+      <a class="link-card" href="mailto:karlmarks1868@gmail.com" data-title="email gmail mail">
+        <div class="link-left">
+          <div class="link-icon icon-email"><i class="fa-solid fa-envelope"></i></div>
+          <div class="link-text">
+            <div class="link-title">Email Me</div>
+            <div class="link-sub">karlmarks1868@gmail.com</div>
+          </div>
+        </div>
+        <i class="fa-solid fa-arrow-right link-arrow"></i>
       </a>
 
-      <a href="tel:+8801700000000" class="link-card dark" id="phone">
-        <span class="icon-circle" style="background:#16a34a; color:#fff;"><i class="fa-solid fa-phone"></i></span>
-        <span class="link-text">
-          <span class="link-title">Call Me</span>
-        </span>
-        <span class="more-dots"><i class="fa-solid fa-ellipsis-vertical"></i></span>
+      <a class="link-card" href="https://tinyurl.com/yb8akv8c" target="_blank" rel="noopener noreferrer" data-title="mobile number call contact">
+        <div class="link-left">
+          <div class="link-icon icon-phone"><i class="fa-solid fa-phone"></i></div>
+          <div class="link-text">
+            <div class="link-title">Mobile Number</div>
+            <div class="link-sub">ফোন নম্বর ও কন্ট্যাক্ট লিংক</div>
+          </div>
+        </div>
+        <i class="fa-solid fa-arrow-right link-arrow"></i>
       </a>
 
-      <a href="mailto:example@email.com" target="_blank" class="link-card dark" id="email">
-        <span class="icon-circle" style="background:#ffffff; color:#ea4335;"><i class="fa-solid fa-envelope"></i></span>
-        <span class="link-text">
-          <span class="link-title">Email Me</span>
-        </span>
-        <span class="more-dots"><i class="fa-solid fa-ellipsis-vertical"></i></span>
-      </a>
-    </div>
+      <div class="empty-msg" id="emptyMsg">কোনো লিংক খুঁজে পাওয়া যায়নি।</div>
+    </section>
 
-    <div class="footer-brand">Rudro Links</div>
+    <footer class="footer">
+      &copy; <span id="year"></span> Rudro Protap Ghosh • All rights reserved.
+    </footer>
   </main>
 
-  <script>
-    const searchInput = document.getElementById('linkSearch');
-    const resetBtn = document.getElementById('resetBtn');
-    const cards = document.querySelectorAll('.link-card');
+  <!-- Floating Call & WhatsApp Buttons (Bottom Right) -->
+  <div class="fab-stack">
+    <a class="fab-btn fab-call" href="https://tinyurl.com/yb8akv8c" target="_blank" rel="noopener noreferrer" aria-label="Call" title="Call">
+      <i class="fa-solid fa-phone"></i>
+    </a>
+    <a class="fab-btn fab-whatsapp" href="https://wa.me/8801628476656?text=%E0%A6%86%E0%A6%AA%E0%A6%A8%E0%A6%BF%20%E0%A6%95%E0%A6%BF%20%E0%A6%8F%E0%A6%96%E0%A6%A8%20%E0%A6%87%E0%A6%A8%E0%A7%8D%E0%A6%9F%E0%A6%BE%E0%A6%B0%E0%A6%A8%E0%A7%87%E0%A6%9F%E0%A7%87%20%E0%A6%86%E0%A6%9B%E0%A6%A8%3F&utm_source=beacons&utm_medium=lib_share&utm_campaign=myselfme" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" title="WhatsApp">
+      <i class="fa-brands fa-whatsapp"></i>
+    </a>
+  </div>
 
-    searchInput.addEventListener('input', () => {
-      const q = searchInput.value.toLowerCase().trim();
-      cards.forEach(card => {
-        const text = card.innerText.toLowerCase();
-        card.style.display = text.includes(q) ? 'flex' : 'none';
-      });
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Theme Toggle with Smooth Animation
+    const htmlEl = document.documentElement;
+    const themeToggle = document.getElementById('themeToggle');
+    const themeIcon = document.getElementById('themeIcon');
+    const themeRipple = document.getElementById('themeRipple');
+
+    const savedTheme = localStorage.getItem('rudro-theme') || 'dark';
+    applyTheme(savedTheme, false);
+
+    function applyTheme(theme, animate) {
+      htmlEl.setAttribute('data-theme', theme);
+      localStorage.setItem('rudro-theme', theme);
+
+      if (theme === 'dark') {
+        themeIcon.className = 'fa-solid fa-sun';
+      } else {
+        themeIcon.className = 'fa-solid fa-moon';
+      }
+
+      if (animate) {
+        themeToggle.classList.add('spin');
+        themeRipple.classList.add('active');
+        setTimeout(() => {
+          themeToggle.classList.remove('spin');
+          themeRipple.classList.remove('active');
+        }, 450);
+      }
+    }
+
+    themeToggle.addEventListener('click', () => {
+      const current = htmlEl.getAttribute('data-theme');
+      const next = current === 'dark' ? 'light' : 'dark';
+      applyTheme(next, true);
     });
 
-    resetBtn.addEventListener('click', () => {
-      searchInput.value = '';
-      cards.forEach(card => card.style.display = 'flex');
+    // Fallback if Kommodo URL isn't a direct image file
+    function handleAvatarError() {
+      const container = document.getElementById('avatarContainer');
+      const fallbackSvg = 'data:image/svg+xml,' + encodeURIComponent(
+        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#b91c1c"/><text x="50%" y="54%" dominant-baseline="middle" text-anchor="middle" fill="#ffffff" font-family="Arial,sans-serif" font-size="36" font-weight="bold">R</text></svg>'
+      );
+      document.getElementById('dynamic-favicon').href = fallbackSvg;
+      container.innerHTML = '<div class="avatar-fallback">R</div>';
+    }
+
+    // Live Search / Filter
+    const searchInput = document.getElementById('linkSearch');
+    const cards = Array.from(document.querySelectorAll('.link-card'));
+    const emptyMsg = document.getElementById('emptyMsg');
+
+    searchInput.addEventListener('input', (e) => {
+      const q = e.target.value.trim().toLowerCase();
+      let visibleCount = 0;
+
+      cards.forEach((card) => {
+        const text = (card.textContent + ' ' + (card.dataset.title || '')).toLowerCase();
+        const match = text.includes(q);
+        card.style.display = match ? 'flex' : 'none';
+        if (match) visibleCount++;
+      });
+
+      emptyMsg.style.display = visibleCount === 0 ? 'block' : 'none';
     });
   </script>
 </body>
