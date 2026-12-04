@@ -6,7 +6,7 @@
   <title>Rudro Protap Ghosh | Official Links</title>
 
   <!-- Favicon / Web Logo -->
-  <link id="dynamic-favicon" rel="icon" type="image/webp" href="https://img.staticsave.com/c56409ef9ed58407.webp" />
+  <link id="dynamic-favicon" rel="icon" href="logo.png" />
 
   <!-- Font Awesome Icons -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
@@ -586,7 +586,7 @@
         <img
           id="profileAvatar"
           class="avatar-img"
-          src="https://img.staticsave.com/c56409ef9ed58407.webp"
+          src="profile.jpg"
           alt="Rudro Protap Ghosh"
           onerror="handleAvatarError()"
         />
@@ -784,7 +784,7 @@
       applyTheme(next, true);
     });
 
-    // Fallback if image URL fails to load
+    // Fallback if profile.jpg fails to load
     function handleAvatarError() {
       const container = document.getElementById('avatarContainer');
       const fallbackSvg = 'data:image/svg+xml,' + encodeURIComponent(
