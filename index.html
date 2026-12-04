@@ -6,7 +6,7 @@
   <title>Rudro Protap Ghosh | Official Links</title>
 
   <!-- Favicon / Web Logo -->
-  <link id="dynamic-favicon" rel="icon" href="https://kommodo.ai/i/GgivApvvNIsYc1e9mLnB" />
+  <link id="dynamic-favicon" rel="icon" href="https://kommodo.ai/i/I2ScycVLR3LSzkTJuhzj" />
 
   <!-- Font Awesome Icons -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
@@ -24,8 +24,10 @@
 
     [data-theme="dark"] {
       --bg-base: #09090d;
-      --bg-glow-1: rgba(185, 28, 28, 0.26);
-      --bg-glow-2: rgba(37, 99, 235, 0.16);
+      --video-opacity: 0.36;
+      --video-overlay: linear-gradient(180deg, rgba(9, 9, 13, 0.52) 0%, rgba(9, 9, 13, 0.78) 100%);
+      --bg-glow-1: rgba(185, 28, 28, 0.22);
+      --bg-glow-2: rgba(37, 99, 235, 0.14);
       --text-primary: #f8fafc;
       --text-secondary: #cbd5e1;
       --text-muted: #94a3b8;
@@ -36,7 +38,7 @@
       --featured-bg: linear-gradient(135deg, rgba(153, 27, 27, 0.92), rgba(69, 10, 10, 0.95));
       --featured-border: rgba(248, 113, 113, 0.45);
       --input-bg: rgba(15, 17, 24, 0.82);
-      --toggle-bg: rgba(255, 255, 255, 0.1);
+      --toggle-bg: rgba(255, 255, 255, 0.12);
       --shadow-card: 0 10px 28px rgba(0, 0, 0, 0.42);
       --badge-bg: #ef4444;
       --ring-color: rgba(239, 68, 68, 0.55);
@@ -44,6 +46,8 @@
 
     [data-theme="light"] {
       --bg-base: #fff7f7;
+      --video-opacity: 0.24;
+      --video-overlay: linear-gradient(180deg, rgba(255, 247, 247, 0.68) 0%, rgba(255, 247, 247, 0.84) 100%);
       --bg-glow-1: rgba(225, 29, 72, 0.16);
       --bg-glow-2: rgba(251, 113, 133, 0.18);
       --text-primary: #18181b;
@@ -56,7 +60,7 @@
       --featured-bg: linear-gradient(135deg, #dc2626, #991b1b);
       --featured-border: rgba(220, 38, 38, 0.3);
       --input-bg: rgba(255, 255, 255, 0.92);
-      --toggle-bg: rgba(24, 24, 27, 0.07);
+      --toggle-bg: rgba(24, 24, 27, 0.08);
       --shadow-card: 0 10px 25px rgba(15, 23, 42, 0.08);
       --badge-bg: #dc2626;
       --ring-color: rgba(220, 38, 38, 0.4);
@@ -81,11 +85,38 @@
                   color var(--transition-speed) var(--ease-smooth);
     }
 
+    /* Background Video Layer */
+    .video-bg-wrap {
+      position: fixed;
+      inset: 0;
+      z-index: -3;
+      overflow: hidden;
+      pointer-events: none;
+      background-color: var(--bg-base);
+    }
+
+    .bg-video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      opacity: var(--video-opacity);
+      transition: opacity var(--transition-speed) var(--ease-smooth);
+    }
+
+    .video-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      pointer-events: none;
+      background: var(--video-overlay);
+      transition: background var(--transition-speed) var(--ease-smooth);
+    }
+
     /* Animated Ambient Background */
     .ambient-bg {
       position: fixed;
       inset: 0;
-      z-index: -2;
+      z-index: -1;
       overflow: hidden;
       pointer-events: none;
     }
@@ -526,6 +557,14 @@
   </style>
 </head>
 <body>
+  <!-- Background Video -->
+  <div class="video-bg-wrap">
+    <video class="bg-video" autoplay muted loop playsinline>
+      <source src="https://videotourl.com/videos/1796394018301-3dfaa218-72ad-49fd-b58a-e615f31015b0.mp4" type="video/mp4" />
+    </video>
+  </div>
+  <div class="video-overlay"></div>
+
   <div class="theme-ripple" id="themeRipple"></div>
 
   <div class="ambient-bg">
@@ -547,7 +586,7 @@
         <img
           id="profileAvatar"
           class="avatar-img"
-          src="https://kommodo.ai/i/GgivApvvNIsYc1e9mLnB"
+          src="https://kommodo.ai/i/I2ScycVLR3LSzkTJuhzj"
           alt="Rudro Protap Ghosh"
           onerror="handleAvatarError()"
         />
