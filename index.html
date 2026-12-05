@@ -79,7 +79,7 @@
       color: var(--text-primary);
       min-height: 100vh;
       overflow-x: hidden;
-      padding: 28px 16px 110px;
+      padding: 28px 16px 140px;
       position: relative;
       transition: background-color var(--transition-speed) var(--ease-smooth),
                   color var(--transition-speed) var(--ease-smooth);
@@ -247,19 +247,6 @@
       object-fit: cover;
       display: block;
       background: #18181b;
-    }
-
-    .avatar-fallback {
-      width: 100%;
-      height: 100%;
-      border-radius: 50%;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 2.2rem;
-      font-weight: 800;
-      color: #ffffff;
-      background: linear-gradient(135deg, #b91c1c, #450a0a);
     }
 
     .profile-name {
@@ -504,11 +491,11 @@
       line-height: 1.6;
     }
 
-    /* Floating Action Buttons (Bottom Right) */
+    /* Floating Action Buttons (Bottom Right - lifted above Netlify badge) */
     .fab-stack {
       position: fixed;
       right: 18px;
-      bottom: 20px;
+      bottom: 82px;
       z-index: 60;
       display: flex;
       flex-direction: column;
@@ -784,14 +771,12 @@
       applyTheme(next, true);
     });
 
-    // Fallback if profile.jpg fails to load
+    // Fallback using your attached image if local file fails to load
     function handleAvatarError() {
       const container = document.getElementById('avatarContainer');
-      const fallbackSvg = 'data:image/svg+xml,' + encodeURIComponent(
-        '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#b91c1c"/><text x="50%" y="54%" dominant-baseline="middle" text-anchor="middle" fill="#ffffff" font-family="Arial,sans-serif" font-size="36" font-weight="bold">R</text></svg>'
-      );
-      document.getElementById('dynamic-favicon').href = fallbackSvg;
-      container.innerHTML = '<div class="avatar-fallback">R</div>';
+      const fallbackImgUrl = 'https://ibb.co.com/Lz4Rpp0w';
+      document.getElementById('dynamic-favicon').href = fallbackImgUrl;
+      container.innerHTML = '<img class="avatar-img" src="' + fallbackImgUrl + '" alt="Rudro Protap Ghosh" />';
     }
 
     // Live Search / Filter
