@@ -24,8 +24,8 @@
 
     [data-theme="dark"] {
       --bg-base: #09090d;
-      --video-opacity: 0.36;
-      --video-overlay: linear-gradient(180deg, rgba(9, 9, 13, 0.52) 0%, rgba(9, 9, 13, 0.78) 100%);
+      --video-opacity: 0.38;
+      --video-overlay: linear-gradient(180deg, rgba(9, 9, 13, 0.46) 0%, rgba(9, 9, 13, 0.72) 100%);
       --bg-glow-1: rgba(185, 28, 28, 0.22);
       --bg-glow-2: rgba(37, 99, 235, 0.14);
       --text-primary: #f8fafc;
@@ -42,12 +42,14 @@
       --shadow-card: 0 10px 28px rgba(0, 0, 0, 0.42);
       --badge-bg: #ef4444;
       --ring-color: rgba(239, 68, 68, 0.55);
+      --modal-bg: rgba(18, 20, 28, 0.88);
+      --modal-url-bg: rgba(255, 255, 255, 0.06);
     }
 
     [data-theme="light"] {
       --bg-base: #fff7f7;
-      --video-opacity: 0.24;
-      --video-overlay: linear-gradient(180deg, rgba(255, 247, 247, 0.68) 0%, rgba(255, 247, 247, 0.84) 100%);
+      --video-opacity: 0.26;
+      --video-overlay: linear-gradient(180deg, rgba(255, 247, 247, 0.62) 0%, rgba(255, 247, 247, 0.8) 100%);
       --bg-glow-1: rgba(225, 29, 72, 0.16);
       --bg-glow-2: rgba(251, 113, 133, 0.18);
       --text-primary: #18181b;
@@ -64,6 +66,8 @@
       --shadow-card: 0 10px 25px rgba(15, 23, 42, 0.08);
       --badge-bg: #dc2626;
       --ring-color: rgba(220, 38, 38, 0.4);
+      --modal-bg: rgba(255, 255, 255, 0.92);
+      --modal-url-bg: rgba(15, 23, 42, 0.05);
     }
 
     * {
@@ -214,6 +218,13 @@
       margin: 0 auto;
       position: relative;
       z-index: 1;
+      transition: filter 0.3s ease, opacity 0.3s ease;
+    }
+
+    body.modal-open .container {
+      filter: blur(5px);
+      opacity: 0.45;
+      pointer-events: none;
     }
 
     /* Profile Header */
@@ -531,6 +542,155 @@
       background: linear-gradient(135deg, #22c55e, #15803d);
     }
 
+    /* Custom Link Preview Modal (Transparent backdrop keeping background animation visible) */
+    .link-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 120;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background: transparent;
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity 0.28s var(--ease-smooth), visibility 0.28s ease;
+    }
+
+    .link-modal-backdrop.active {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .link-modal-card {
+      position: relative;
+      width: 100%;
+      max-width: 360px;
+      padding: 28px 20px 22px;
+      border-radius: 22px;
+      background: var(--modal-bg);
+      border: 1px solid var(--card-border);
+      box-shadow: 0 22px 55px rgba(0, 0, 0, 0.55);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      text-align: center;
+      transform: scale(0.92) translateY(14px);
+      transition: transform 0.32s var(--ease-smooth);
+    }
+
+    .link-modal-backdrop.active .link-modal-card {
+      transform: scale(1) translateY(0);
+    }
+
+    .modal-close-btn {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: 1px solid var(--card-border);
+      background: var(--toggle-bg);
+      color: var(--text-primary);
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      font-size: 0.9rem;
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+
+    .modal-close-btn:hover {
+      transform: scale(1.08);
+      background: rgba(239, 68, 68, 0.22);
+    }
+
+    .modal-logo-box {
+      width: 64px;
+      height: 64px;
+      margin: 0 auto 14px;
+      border-radius: 18px;
+      background: #ffffff;
+      display: grid;
+      place-items: center;
+      font-size: 1.85rem;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.25);
+    }
+
+    .modal-title {
+      font-size: 1.18rem;
+      font-weight: 800;
+      color: var(--text-primary);
+      line-height: 1.3;
+    }
+
+    .modal-subtitle {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      margin-top: 4px;
+      margin-bottom: 14px;
+    }
+
+    .modal-url-box {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: var(--modal-url-bg);
+      border: 1px solid var(--card-border);
+      font-size: 0.78rem;
+      color: var(--text-secondary);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      margin-bottom: 16px;
+      user-select: all;
+    }
+
+    .modal-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .modal-btn {
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: none;
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: #ffffff;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      text-decoration: none;
+      transition: transform 0.2s ease, opacity 0.2s ease;
+    }
+
+    .modal-btn:hover {
+      transform: translateY(-2px);
+      opacity: 0.94;
+    }
+
+    .modal-btn:active {
+      transform: scale(0.97);
+    }
+
+    /* Always Red background with White text for Copy Link */
+    .btn-copy-link {
+      background: #dc2626;
+      color: #ffffff;
+    }
+
+    /* Dynamic platform color with White text for Open Link */
+    .btn-open-link {
+      color: #ffffff;
+      background: #2563eb;
+    }
+
     @keyframes fadeUp {
       from {
         opacity: 0;
@@ -592,22 +752,76 @@
 
       <!-- Quick Social Icons -->
       <div class="social-row">
-        <a class="social-chip" href="https://vm.tiktok.com/ZS95BdK9SHkA8-BYQEo/" target="_blank" rel="noopener noreferrer" aria-label="TikTok">
+        <a
+          class="social-chip trigger-modal"
+          href="https://vm.tiktok.com/ZS95BdK9SHkA8-BYQEo/"
+          data-platform="TikTok"
+          data-subtitle="শর্ট ক্লিপ ও ক্রিয়েটিভ কন্টেন্ট"
+          data-icon="fa-brands fa-tiktok"
+          data-icon-color="#000000"
+          data-open-bg="#000000"
+          aria-label="TikTok"
+        >
           <i class="fa-brands fa-tiktok"></i>
         </a>
-        <a class="social-chip" href="https://youtube.com/@kairlmarks?si=mypDX6N8ZDTe4ynQ" target="_blank" rel="noopener noreferrer" aria-label="YouTube">
+        <a
+          class="social-chip trigger-modal"
+          href="https://youtube.com/@kairlmarks?si=mypDX6N8ZDTe4ynQ"
+          data-platform="YouTube"
+          data-subtitle="নতুন সব ভিডিও ও আপডেট দেখুন"
+          data-icon="fa-brands fa-youtube"
+          data-icon-color="#ef4444"
+          data-open-bg="#dc2626"
+          aria-label="YouTube"
+        >
           <i class="fa-brands fa-youtube"></i>
         </a>
-        <a class="social-chip" href="https://www.facebook.com/share/1CsZwrtyCZ/" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
+        <a
+          class="social-chip trigger-modal"
+          href="https://www.facebook.com/share/1KK9ihfQmc/"
+          data-platform="Facebook"
+          data-subtitle="নিয়মিত পোস্ট ও যুক্ত থাকতে ভিজিট করুন"
+          data-icon="fa-brands fa-facebook-f"
+          data-icon-color="#1877f2"
+          data-open-bg="#1877f2"
+          aria-label="Facebook"
+        >
           <i class="fa-brands fa-facebook-f"></i>
         </a>
-        <a class="social-chip" href="https://bn.quora.com/profile/Rudro-Ghosh-11?ch=10&oid=3252843993&share=66120499&srid=5Zef0q&target_type=user" target="_blank" rel="noopener noreferrer" aria-label="Quora">
+        <a
+          class="social-chip trigger-modal"
+          href="https://bn.quora.com/profile/Rudro-Ghosh-11?ch=10&oid=3252843993&share=66120499&srid=5Zef0q&target_type=user"
+          data-platform="Quora"
+          data-subtitle="বিভিন্ন বিষয়ে লেখা ও উত্তর পড়ুন"
+          data-icon="fa-brands fa-quora"
+          data-icon-color="#b92b27"
+          data-open-bg="#b92b27"
+          aria-label="Quora"
+        >
           <i class="fa-brands fa-quora"></i>
         </a>
-        <a class="social-chip" href="http://t.me/rudroghosh?utm_source=beacons&utm_medium=lib_share&utm_campaign=myselfme" target="_blank" rel="noopener noreferrer" aria-label="Telegram">
+        <a
+          class="social-chip trigger-modal"
+          href="http://t.me/rudroghosh?utm_source=beacons&utm_medium=lib_share&utm_campaign=myselfme"
+          data-platform="Telegram"
+          data-subtitle="সরাসরি বার্তা ও আপডেটের জন্য"
+          data-icon="fa-brands fa-telegram"
+          data-icon-color="#229ed9"
+          data-open-bg="#229ed9"
+          aria-label="Telegram"
+        >
           <i class="fa-brands fa-telegram"></i>
         </a>
-        <a class="social-chip" href="https://wa.me/8801628476656?text=%E0%A6%86%E0%A6%AA%E0%A6%A8%E0%A6%BF%20%E0%A6%95%E0%A6%BF%20%E0%A6%8F%E0%A6%96%E0%A6%A8%20%E0%A6%87%E0%A6%A8%E0%A7%8D%E0%A6%9F%E0%A6%BE%E0%A6%B0%E0%A6%A8%E0%A7%87%E0%A6%9F%E0%A7%87%20%E0%A6%86%E0%A6%9B%E0%A6%A8%3F&utm_source=beacons&utm_medium=lib_share&utm_campaign=myselfme" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp">
+        <a
+          class="social-chip trigger-modal"
+          href="https://wa.me/8801628476656?text=%E0%A6%86%E0%A6%AA%E0%A6%A8%E0%A6%BF%20%E0%A6%95%E0%A6%BF%20%E0%A6%8F%E0%A6%96%E0%A6%A8%20%E0%A6%87%E0%A6%A8%E0%A7%8D%E0%A6%9F%E0%A6%BE%E0%A6%B0%E0%A6%A8%E0%A7%87%E0%A6%9F%E0%A7%87%20%E0%A6%86%E0%A6%9B%E0%A6%A8%3F&utm_source=beacons&utm_medium=lib_share&utm_campaign=myselfme"
+          data-platform="WhatsApp Business"
+          data-subtitle="সরাসরি মেসেজ পাঠান"
+          data-icon="fa-brands fa-whatsapp"
+          data-icon-color="#16a34a"
+          data-open-bg="#16a34a"
+          aria-label="WhatsApp"
+        >
           <i class="fa-brands fa-whatsapp"></i>
         </a>
       </div>
@@ -627,7 +841,16 @@
 
     <!-- Main Links List -->
     <section class="links-list" id="linksList">
-      <a class="link-card featured" href="https://youtube.com/@kairlmarks?si=mypDX6N8ZDTe4ynQ" target="_blank" rel="noopener noreferrer" data-title="youtube channel video">
+      <a
+        class="link-card featured trigger-modal"
+        href="https://youtube.com/@kairlmarks?si=mypDX6N8ZDTe4ynQ"
+        data-title="youtube channel video"
+        data-platform="YouTube"
+        data-subtitle="নতুন সব ভিডিও ও আপডেট দেখুন"
+        data-icon="fa-brands fa-youtube"
+        data-icon-color="#ef4444"
+        data-open-bg="#dc2626"
+      >
         <div class="link-left">
           <div class="link-icon"><i class="fa-brands fa-youtube"></i></div>
           <div class="link-text">
@@ -638,7 +861,16 @@
         <i class="fa-solid fa-arrow-right link-arrow"></i>
       </a>
 
-      <a class="link-card" href="https://vm.tiktok.com/ZS95BdK9SHkA8-BYQEo/" target="_blank" rel="noopener noreferrer" data-title="tiktok short video">
+      <a
+        class="link-card trigger-modal"
+        href="https://vm.tiktok.com/ZS95BdK9SHkA8-BYQEo/"
+        data-title="tiktok short video"
+        data-platform="TikTok"
+        data-subtitle="শর্ট ক্লিপ ও ক্রিয়েটিভ কন্টেন্ট"
+        data-icon="fa-brands fa-tiktok"
+        data-icon-color="#000000"
+        data-open-bg="#000000"
+      >
         <div class="link-left">
           <div class="link-icon icon-tiktok"><i class="fa-brands fa-tiktok"></i></div>
           <div class="link-text">
@@ -649,7 +881,16 @@
         <i class="fa-solid fa-arrow-right link-arrow"></i>
       </a>
 
-      <a class="link-card" href="https://www.facebook.com/share/1CsZwrtyCZ/" target="_blank" rel="noopener noreferrer" data-title="facebook page profile">
+      <a
+        class="link-card trigger-modal"
+        href="https://www.facebook.com/share/1KK9ihfQmc/"
+        data-title="facebook page profile"
+        data-platform="Facebook"
+        data-subtitle="নিয়মিত পোস্ট ও যুক্ত থাকতে ভিজিট করুন"
+        data-icon="fa-brands fa-facebook-f"
+        data-icon-color="#1877f2"
+        data-open-bg="#1877f2"
+      >
         <div class="link-left">
           <div class="link-icon icon-facebook"><i class="fa-brands fa-facebook-f"></i></div>
           <div class="link-text">
@@ -660,7 +901,16 @@
         <i class="fa-solid fa-arrow-right link-arrow"></i>
       </a>
 
-      <a class="link-card" href="https://bn.quora.com/profile/Rudro-Ghosh-11?ch=10&oid=3252843993&share=66120499&srid=5Zef0q&target_type=user" target="_blank" rel="noopener noreferrer" data-title="quora bangla answers philosophy">
+      <a
+        class="link-card trigger-modal"
+        href="https://bn.quora.com/profile/Rudro-Ghosh-11?ch=10&oid=3252843993&share=66120499&srid=5Zef0q&target_type=user"
+        data-title="quora bangla answers philosophy"
+        data-platform="Quora"
+        data-subtitle="বিভিন্ন বিষয়ে লেখা ও উত্তর পড়ুন"
+        data-icon="fa-brands fa-quora"
+        data-icon-color="#b92b27"
+        data-open-bg="#b92b27"
+      >
         <div class="link-left">
           <div class="link-icon icon-quora"><i class="fa-brands fa-quora"></i></div>
           <div class="link-text">
@@ -671,7 +921,16 @@
         <i class="fa-solid fa-arrow-right link-arrow"></i>
       </a>
 
-      <a class="link-card" href="http://t.me/rudroghosh?utm_source=beacons&utm_medium=lib_share&utm_campaign=myselfme" target="_blank" rel="noopener noreferrer" data-title="telegram channel message">
+      <a
+        class="link-card trigger-modal"
+        href="http://t.me/rudroghosh?utm_source=beacons&utm_medium=lib_share&utm_campaign=myselfme"
+        data-title="telegram channel message"
+        data-platform="Telegram"
+        data-subtitle="সরাসরি বার্তা ও আপডেটের জন্য"
+        data-icon="fa-brands fa-telegram"
+        data-icon-color="#229ed9"
+        data-open-bg="#229ed9"
+      >
         <div class="link-left">
           <div class="link-icon icon-telegram"><i class="fa-brands fa-telegram"></i></div>
           <div class="link-text">
@@ -682,7 +941,16 @@
         <i class="fa-solid fa-arrow-right link-arrow"></i>
       </a>
 
-      <a class="link-card" href="https://wa.me/8801628476656?text=%E0%A6%86%E0%A6%AA%E0%A6%A8%E0%A6%BF%20%E0%A6%95%E0%A6%BF%20%E0%A6%8F%E0%A6%96%E0%A6%A8%20%E0%A6%87%E0%A6%A8%E0%A7%8D%E0%A6%9F%E0%A6%BE%E0%A6%B0%E0%A6%A8%E0%A7%87%E0%A6%9F%E0%A7%87%20%E0%A6%86%E0%A6%9B%E0%A6%A8%3F&utm_source=beacons&utm_medium=lib_share&utm_campaign=myselfme" target="_blank" rel="noopener noreferrer" data-title="whatsapp chat message">
+      <a
+        class="link-card trigger-modal"
+        href="https://wa.me/8801628476656?text=%E0%A6%86%E0%A6%AA%E0%A6%A8%E0%A6%BF%20%E0%A6%95%E0%A6%BF%20%E0%A6%8F%E0%A6%96%E0%A6%A8%20%E0%A6%87%E0%A6%A8%E0%A7%8D%E0%A6%9F%E0%A6%BE%E0%A6%B0%E0%A6%A8%E0%A7%87%E0%A6%9F%E0%A7%87%20%E0%A6%86%E0%A6%9B%E0%A6%A8%3F&utm_source=beacons&utm_medium=lib_share&utm_campaign=myselfme"
+        data-title="whatsapp business chat message"
+        data-platform="WhatsApp Business"
+        data-subtitle="সরাসরি মেসেজ পাঠান"
+        data-icon="fa-brands fa-whatsapp"
+        data-icon-color="#16a34a"
+        data-open-bg="#16a34a"
+      >
         <div class="link-left">
           <div class="link-icon icon-whatsapp"><i class="fa-brands fa-whatsapp"></i></div>
           <div class="link-text">
@@ -693,18 +961,36 @@
         <i class="fa-solid fa-arrow-right link-arrow"></i>
       </a>
 
-      <a class="link-card" href="mailto:kairlmarks1868@gmail.com" data-title="email gmail mail">
+      <a
+        class="link-card trigger-modal"
+        href="mailto:karlmarks1868@gmail.com"
+        data-title="email gmail mail"
+        data-platform="Email"
+        data-subtitle="karlmarks1868@gmail.com"
+        data-icon="fa-solid fa-envelope"
+        data-icon-color="#d97706"
+        data-open-bg="#d97706"
+      >
         <div class="link-left">
           <div class="link-icon icon-email"><i class="fa-solid fa-envelope"></i></div>
           <div class="link-text">
             <div class="link-title">Email Me</div>
-            <div class="link-sub">kairlmarks1868@gmail.com</div>
+            <div class="link-sub">karlmarks1868@gmail.com</div>
           </div>
         </div>
         <i class="fa-solid fa-arrow-right link-arrow"></i>
       </a>
 
-      <a class="link-card" href="https://tinyurl.com/yb8akv8c" target="_blank" rel="noopener noreferrer" data-title="mobile number call contact">
+      <a
+        class="link-card trigger-modal"
+        href="https://tinyurl.com/yb8akv8c"
+        data-title="mobile number call contact"
+        data-platform="Mobile Number"
+        data-subtitle="ফোন নম্বর ও কন্ট্যাক্ট লিংক"
+        data-icon="fa-solid fa-phone"
+        data-icon-color="#059669"
+        data-open-bg="#059669"
+      >
         <div class="link-left">
           <div class="link-icon icon-phone"><i class="fa-solid fa-phone"></i></div>
           <div class="link-text">
@@ -723,14 +1009,64 @@
     </footer>
   </main>
 
-  <!-- Floating Call & WhatsApp Buttons (Bottom Right) -->
+  <!-- Floating Call & WhatsApp Buttons (Direct link open without modal) -->
   <div class="fab-stack">
-    <a class="fab-btn fab-call" href="https://tinyurl.com/yb8akv8c" target="_blank" rel="noopener noreferrer" aria-label="Call" title="Call">
+    <a
+      class="fab-btn fab-call"
+      href="https://tinyurl.com/yb8akv8c"
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label="Call"
+      title="Call"
+    >
       <i class="fa-solid fa-phone"></i>
     </a>
-    <a class="fab-btn fab-whatsapp" href="https://wa.me/8801628476656?text=%E0%A6%86%E0%A6%AA%E0%A6%A8%E0%A6%BF%20%E0%A6%95%E0%A6%BF%20%E0%A6%8F%E0%A6%96%E0%A6%A8%20%E0%A6%87%E0%A6%A8%E0%A7%8D%E0%A6%9F%E0%A6%BE%E0%A6%B0%E0%A6%A8%E0%A7%87%E0%A6%9F%E0%A7%87%20%E0%A6%86%E0%A6%9B%E0%A6%A8%3F&utm_source=beacons&utm_medium=lib_share&utm_campaign=myselfme" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" title="WhatsApp">
+    <a
+      class="fab-btn fab-whatsapp"
+      href="https://wa.me/8801628476656?text=%E0%A6%86%E0%A6%AA%E0%A6%A8%E0%A6%BF%20%E0%A6%95%E0%A6%BF%20%E0%A6%8F%E0%A6%96%E0%A6%A8%20%E0%A6%87%E0%A6%A8%E0%A7%8D%E0%A6%9F%E0%A6%BE%E0%A6%B0%E0%A6%A8%E0%A7%87%E0%A6%9F%E0%A7%87%20%E0%A6%86%E0%A6%9B%E0%A6%A8%3F&utm_source=beacons&utm_medium=lib_share&utm_campaign=myselfme"
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label="WhatsApp"
+      title="WhatsApp"
+    >
       <i class="fa-brands fa-whatsapp"></i>
     </a>
+  </div>
+
+  <!-- Custom Link Preview Modal -->
+  <div class="link-modal-backdrop" id="linkModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="link-modal-card">
+      <button type="button" class="modal-close-btn" id="modalCloseBtn" aria-label="বন্ধ করুন">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+
+      <div class="modal-logo-box" id="modalLogoBox">
+        <i id="modalLogoIcon" class="fa-brands fa-whatsapp"></i>
+      </div>
+
+      <h2 class="modal-title" id="modalTitle">WhatsApp Business</h2>
+      <p class="modal-subtitle" id="modalSubtitle">সরাসরি মেসেজ পাঠান</p>
+
+      <div class="modal-url-box" id="modalUrlText">https://wa.me/...</div>
+
+      <div class="modal-actions">
+        <button type="button" class="modal-btn btn-copy-link" id="modalCopyBtn">
+          <i class="fa-regular fa-copy"></i>
+          <span id="modalCopyLabel">Copy Link</span>
+        </button>
+
+        <a
+          href="#"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="modal-btn btn-open-link"
+          id="modalOpenBtn"
+        >
+          <i class="fa-solid fa-arrow-up-right-from-square"></i>
+          <span>Open Link</span>
+        </a>
+      </div>
+    </div>
   </div>
 
   <script>
@@ -771,12 +1107,10 @@
       applyTheme(next, true);
     });
 
-    // Fallback using your attached image if local file fails to load
+    // Avatar fallback
     function handleAvatarError() {
       const container = document.getElementById('avatarContainer');
-      const fallbackImgUrl = 'https://ibb.co.com/Lz4Rpp0w';
-      document.getElementById('dynamic-favicon').href = fallbackImgUrl;
-      container.innerHTML = '<img class="avatar-img" src="' + fallbackImgUrl + '" alt="Rudro Protap Ghosh" />';
+      container.innerHTML = '<div style="width:100%;height:100%;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:2rem;color:#fff;background:#18181b;">R</div>';
     }
 
     // Live Search / Filter
@@ -796,6 +1130,87 @@
       });
 
       emptyMsg.style.display = visibleCount === 0 ? 'block' : 'none';
+    });
+
+    // Custom Link Preview Modal Logic
+    const linkModal = document.getElementById('linkModal');
+    const modalCloseBtn = document.getElementById('modalCloseBtn');
+    const modalLogoIcon = document.getElementById('modalLogoIcon');
+    const modalTitle = document.getElementById('modalTitle');
+    const modalSubtitle = document.getElementById('modalSubtitle');
+    const modalUrlText = document.getElementById('modalUrlText');
+    const modalCopyBtn = document.getElementById('modalCopyBtn');
+    const modalCopyLabel = document.getElementById('modalCopyLabel');
+    const modalOpenBtn = document.getElementById('modalOpenBtn');
+
+    let activeUrl = '';
+
+    function openLinkModal(el) {
+      const url = el.getAttribute('href');
+      const platform = el.dataset.platform || 'Link';
+      const subtitle = el.dataset.subtitle || '';
+      const iconClass = el.dataset.icon || 'fa-solid fa-link';
+      const iconColor = el.dataset.iconColor || '#18181b';
+      const openBg = el.dataset.openBg || '#2563eb';
+
+      activeUrl = url;
+      modalLogoIcon.className = iconClass;
+      modalLogoIcon.style.color = iconColor;
+      modalTitle.textContent = platform;
+      modalSubtitle.textContent = subtitle;
+      modalUrlText.textContent = url.replace(/^mailto:/, '');
+      modalOpenBtn.setAttribute('href', url);
+      modalOpenBtn.style.backgroundColor = openBg;
+      modalCopyLabel.textContent = 'Copy Link';
+
+      document.body.classList.add('modal-open');
+      linkModal.classList.add('active');
+    }
+
+    function closeLinkModal() {
+      linkModal.classList.remove('active');
+      document.body.classList.remove('modal-open');
+    }
+
+    document.querySelectorAll('.trigger-modal').forEach((item) => {
+      item.addEventListener('click', (e) => {
+        e.preventDefault();
+        openLinkModal(item);
+      });
+    });
+
+    modalCloseBtn.addEventListener('click', closeLinkModal);
+
+    linkModal.addEventListener('click', (e) => {
+      if (e.target === linkModal) {
+        closeLinkModal();
+      }
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && linkModal.classList.contains('active')) {
+        closeLinkModal();
+      }
+    });
+
+    modalCopyBtn.addEventListener('click', async () => {
+      const textToCopy = activeUrl.replace(/^mailto:/, '');
+      try {
+        await navigator.clipboard.writeText(textToCopy);
+        modalCopyLabel.textContent = 'Copied!';
+      } catch (err) {
+        const tempInput = document.createElement('input');
+        tempInput.value = textToCopy;
+        document.body.appendChild(tempInput);
+        tempInput.select();
+        document.execCommand('copy');
+        document.body.removeChild(tempInput);
+        modalCopyLabel.textContent = 'Copied!';
+      }
+
+      setTimeout(() => {
+        modalCopyLabel.textContent = 'Copy Link';
+      }, 1800);
     });
   </script>
 </body>
