@@ -54,12 +54,12 @@
   function makeAvatarImg(clsName) {
     var img = document.createElement('img');
     img.className = clsName;
-    img.src = '/bot-inner.jpg';
+    img.src = '/icon-192.png';
     img.alt = 'AI সহকারী';
     img.onerror = function () {
       if (img.dataset.fb !== '1') {
         img.dataset.fb = '1';
-        img.src = '/icon-192.png';
+        img.src = '/icon-512.png';
       } else {
         img.remove();
       }
