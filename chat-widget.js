@@ -19,10 +19,10 @@
   }
 
   var css =
-    '.rcw-btn{position:fixed;right:18px;bottom:calc(156px + env(safe-area-inset-bottom,0px));width:52px;height:52px;border-radius:50%;border:2px solid rgba(255,255,255,0.2);background:#e5322d;color:#fff;font-size:24px;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.45);z-index:2147483000;display:flex;align-items:center;justify-content:center;padding:0;overflow:hidden}' +
+    '.rcw-btn{position:fixed;right:18px;bottom:calc(144px + env(safe-area-inset-bottom,0px));width:48px;height:48px;border-radius:50%;border:2px solid rgba(255,255,255,0.22);background:#1c1f25;color:#fff;font-size:22px;cursor:pointer;box-shadow:0 8px 20px rgba(0,0,0,.45);z-index:62;display:flex;align-items:center;justify-content:center;padding:0;overflow:hidden}' +
     '.rcw-btn img{width:100%;height:100%;object-fit:cover;border-radius:50%;display:block}' +
-    '.rcw-dot{position:absolute;top:2px;right:2px;width:12px;height:12px;border-radius:50%;background:#2ecc71;border:2px solid #14161a;display:none;z-index:2}' +
-    '.rcw-panel{position:fixed;right:12px;bottom:calc(220px + env(safe-area-inset-bottom,0px));width:min(370px,calc(100vw - 24px));height:min(480px,calc(100vh - 250px));min-height:280px;background:#14161a;color:#eee;border:1px solid #2b2f36;border-radius:16px;box-shadow:0 10px 30px rgba(0,0,0,.6);z-index:2147483000;display:none;flex-direction:column;overflow:hidden;font-family:inherit}' +
+    '.rcw-dot{position:absolute;top:1px;right:1px;width:11px;height:11px;border-radius:50%;background:#2ecc71;border:2px solid #14161a;display:none;z-index:2}' +
+    '.rcw-panel{position:fixed;right:12px;bottom:calc(204px + env(safe-area-inset-bottom,0px));width:min(370px,calc(100vw - 24px));height:min(470px,calc(100vh - 230px));min-height:280px;background:#14161a;color:#eee;border:1px solid #2b2f36;border-radius:16px;box-shadow:0 10px 30px rgba(0,0,0,.6);z-index:2147483000;display:none;flex-direction:column;overflow:hidden;font-family:inherit}' +
     '.rcw-head{display:flex;justify-content:space-between;align-items:center;padding:12px 14px;background:#1c1f25;font-weight:600;font-size:15px}' +
     '.rcw-head-left{display:flex;align-items:center;gap:10px}' +
     '.rcw-head-avatar{width:30px;height:30px;border-radius:50%;object-fit:cover;background:#23272e}' +
