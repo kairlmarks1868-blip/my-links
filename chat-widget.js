@@ -19,10 +19,13 @@
   }
 
   var css =
-    '.rcw-btn{position:fixed;right:16px;bottom:calc(132px + env(safe-area-inset-bottom,0px));width:52px;height:52px;border-radius:50%;border:0;background:#e5322d;color:#fff;font-size:24px;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.45);z-index:2147483000;display:flex;align-items:center;justify-content:center;padding:0}' +
-    '.rcw-dot{position:absolute;top:2px;right:2px;width:12px;height:12px;border-radius:50%;background:#2ecc71;border:2px solid #14161a;display:none}' +
-    '.rcw-panel{position:fixed;right:12px;bottom:calc(196px + env(safe-area-inset-bottom,0px));width:min(370px,calc(100vw - 24px));height:min(500px,calc(100vh - 260px));min-height:280px;background:#14161a;color:#eee;border:1px solid #2b2f36;border-radius:16px;box-shadow:0 10px 30px rgba(0,0,0,.6);z-index:2147483000;display:none;flex-direction:column;overflow:hidden;font-family:inherit}' +
+    '.rcw-btn{position:fixed;right:18px;bottom:calc(156px + env(safe-area-inset-bottom,0px));width:52px;height:52px;border-radius:50%;border:2px solid rgba(255,255,255,0.2);background:#e5322d;color:#fff;font-size:24px;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.45);z-index:2147483000;display:flex;align-items:center;justify-content:center;padding:0;overflow:hidden}' +
+    '.rcw-btn img{width:100%;height:100%;object-fit:cover;border-radius:50%;display:block}' +
+    '.rcw-dot{position:absolute;top:2px;right:2px;width:12px;height:12px;border-radius:50%;background:#2ecc71;border:2px solid #14161a;display:none;z-index:2}' +
+    '.rcw-panel{position:fixed;right:12px;bottom:calc(220px + env(safe-area-inset-bottom,0px));width:min(370px,calc(100vw - 24px));height:min(480px,calc(100vh - 250px));min-height:280px;background:#14161a;color:#eee;border:1px solid #2b2f36;border-radius:16px;box-shadow:0 10px 30px rgba(0,0,0,.6);z-index:2147483000;display:none;flex-direction:column;overflow:hidden;font-family:inherit}' +
     '.rcw-head{display:flex;justify-content:space-between;align-items:center;padding:12px 14px;background:#1c1f25;font-weight:600;font-size:15px}' +
+    '.rcw-head-left{display:flex;align-items:center;gap:10px}' +
+    '.rcw-head-avatar{width:30px;height:30px;border-radius:50%;object-fit:cover;background:#23272e}' +
     '.rcw-x{background:none;border:0;color:#aaa;font-size:24px;line-height:1;cursor:pointer;padding:0 4px;font-family:inherit}' +
     '.rcw-note{padding:6px 14px;font-size:11px;color:#9aa0a8;background:#181b20;border-bottom:1px solid #23272e}' +
     '.rcw-list{flex:1;overflow-y:auto;padding:12px;display:flex;flex-direction:column;gap:8px}' +
@@ -36,6 +39,7 @@
     '.rcw-form input{flex:1;min-width:0;padding:10px 12px;border-radius:10px;border:1px solid #333840;background:#0f1114;color:#eee;font-size:16px;font-family:inherit;outline:none}' +
     '.rcw-send{padding:0 14px;border:0;border-radius:10px;background:#e5322d;color:#fff;font-size:14px;cursor:pointer;font-family:inherit}' +
     '.rcw-send[disabled]{opacity:.5}';
+
   var st = document.createElement('style');
   st.textContent = css;
   document.head.appendChild(st);
@@ -47,26 +51,52 @@
     return e;
   }
 
-  var btn = el('button', 'rcw-btn', '💬');
+  function makeAvatarImg(clsName) {
+    var img = document.createElement('img');
+    img.className = clsName;
+    img.src = '/bot-inner.jpg';
+    img.alt = 'AI সহকারী';
+    img.onerror = function () {
+      if (img.dataset.fb !== '1') {
+        img.dataset.fb = '1';
+        img.src = '/icon-192.png';
+      } else {
+        img.remove();
+      }
+    };
+    return img;
+  }
+
+  var btn = el('button', 'rcw-btn', null);
+  btn.type = 'button';
   btn.setAttribute('aria-label', 'AI সহকারীর সাথে চ্যাট করুন');
+  btn.appendChild(makeAvatarImg('rcw-btn-img'));
   var dot = el('span', 'rcw-dot');
   btn.appendChild(dot);
 
   var panel = el('div', 'rcw-panel');
   var head = el('div', 'rcw-head');
-  head.appendChild(el('span', null, 'AI সহকারী'));
+  var headLeft = el('div', 'rcw-head-left');
+  headLeft.appendChild(makeAvatarImg('rcw-head-avatar'));
+  headLeft.appendChild(el('span', null, 'AI সহকারী'));
+  head.appendChild(headLeft);
+
   var closeBtn = el('button', 'rcw-x', '×');
+  closeBtn.type = 'button';
   closeBtn.setAttribute('aria-label', 'বন্ধ করুন');
   head.appendChild(closeBtn);
+
   var note = el('div', 'rcw-note', 'আমি একটি AI সহকারী। কথোপকথন সংরক্ষিত হয়; পাসওয়ার্ড, OTP বা কার্ড নম্বর লিখবেন না।');
   var list = el('div', 'rcw-list');
   var agentBtn = el('button', 'rcw-agent', 'মূল এজেন্টের সাথে কথা বলুন');
+  agentBtn.type = 'button';
   var form = el('div', 'rcw-form');
   var input = el('input');
   input.type = 'text';
   input.maxLength = 500;
   input.placeholder = 'আপনার বার্তা লিখুন…';
   var sendBtn = el('button', 'rcw-send', 'পাঠান');
+  sendBtn.type = 'button';
   form.appendChild(input);
   form.appendChild(sendBtn);
   panel.appendChild(head);
@@ -185,4 +215,3 @@
 
   setTimeout(poll, 1500);
 })();
-    
